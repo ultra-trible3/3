@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>News Marquee</title>
+    <style>
+        marquee span {
+            font-size: 18px;
+            margin-right: 50px;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+    <h1>Latest News</h1>
+
+    <marquee behavior="scroll" direction="left" scrollamount="5" onmouseover="stop()" onmouseout="start()">
+        {% for news in news_list %}
+            <span>
+                Hello {{ news.news_title }} - {{ news.news_desc|safe }}
+            </span>
+        {% empty %}
+            <span>No news found!</span>
+        {% endfor %}
+    </marquee>
+    <div class="col-12">
+    {% for news in news_list %}
+        {% if news.news_image %}
+            <img src="{{ news.news_image.url }}" alt="{{ news.news_title }}" />
+        {% endif %}
+    {% endfor %}
+</div>
+</body>
+</html>
